@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color Changer UI</title>
+  <link rel="stylesheet" href="c2.css">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+      font-family: "Poppins", sans-serif;
+      color: white;
+    }
+
+    h1 {
+      font-size: 3rem;
+      letter-spacing: 8px;
+      margin-bottom: 30px;
+      text-shadow: 0 0 10px rgba(255,255,255,0.5);
+      background: linear-gradient(135deg, #ffdd55, #ffa500);
+      padding: 20px 40px;
+      border-radius: 20px;
+      color: #1a1a1a;
+      box-shadow: 0 4px 20px rgba(255,165,0,0.4);
+    }
+
+    button {
+      padding: 15px 40px;
+      font-size: 1.3rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      background: #ffffff10;
+      color: white;
+      backdrop-filter: blur(10px);
+      transition: 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    button:hover {
+      background: #ffffff25;
+      transform: scale(1.05);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+  <h1>***</h1>
+  <button>Change</button>
+  <script src="c2.js"></script>
+</body>
+</html>

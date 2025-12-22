@@ -1,0 +1,33 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+button{
+    background-color: rgb(12, 55, 15);
+    color: black;
+    /* height: 20px; */
+    width: 140px;
+    padding: 20px;
+    border: 2px solid rgb(255, 255, 255);
+    z-index: 1;
+}
+button:active{
+    scale: 0.98;
+    background-color: rgb(255, 28, 12);
+    color: black;
+    /* height: 20px; */
+    width: 140px;
+        /* transform: scale(0.95); */
+    padding: 20px;
+    border: 2px solid rgb(255, 255, 255);
+}

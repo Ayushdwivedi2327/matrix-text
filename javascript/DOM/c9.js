@@ -110,49 +110,98 @@ const reels = [
     isFollowed: false,
   },
 ];
-let sum = "";
-reels.forEach(function (elem) {
-  sum =
-    sum +
-    ` <div class="reel">
-       <video autoplay muted loop src="${elem.video}"></video>
 
-            <div class="bottom">
-              <div class="user">
-                <img
-src="${elem.userProfile}"
-                  alt="user"/>
-                <h4>${elem.username}</h4>
-                <button>${elem.isFollowed ? "Unfollow" : "Follow"}</button>
+let allreels = document.querySelector(".allreels");
+function addData() {
+  let sum = "";
+  reels.forEach(function (elem, idx) {
+    sum =
+      sum +
+      ` <div class="reel">
+  <video autoplay muted loop src="${elem.video}"></video>
+  
+  <div class="bottom">
+  <div class="user">
+  <img
+  src="${elem.userProfile}"
+  alt="user"/>
+  <h4>${elem.username}</h4>
+                <button id = ${idx} class = "follow">${
+        elem.isFollowed ? "Unfollow" : "Follow"
+      }</button>
               </div>
               <!-- Fashion style caption -->
               <h3>${elem.caption}</h3>
-            </div>
-            <div class="right">
-                <div class="like   icon">
-                <h4 class="like">
-  ${elem.isLiked
-    ? '<i class="love ri-heart-3-fill"></i>'
-    : '<i class="ri-heart-3-line"></i>'
-  }
-</h4>
-
-                    <h6>${elem.likes}</h6>
-                </div>
-                <div class="comment  icon">
+              </div>
+              <div class="right">
+              <div  class="like  icon">
+              <h4 class="like">
+              ${
+                elem.isLiked
+                  ? `<i id="${idx}" class="love ri-heart-3-fill"></i>`
+                  : `<i id="${idx}" class="ri-heart-3-line"></i>`
+              }
+              </h4>
+              
+              <h6>${elem.likes}</h6>
+              </div>
+              <div class="comment  icon">
                     <h4 class="comment"><i class="ri-chat-ai-3-line"></i></i></h4>
                     <h6>${elem.comments}</h6>
-                </div>
+                    </div>
                 <div class="share icon">
                     <h4 class="share"><i class="ri-share-forward-line"></i></h4>
                     <h6>${elem.shareCount}</h6>
                 </div>
-                <div class="menu  icon">
+               <div class="menu  icon">
                     <h4 class="menu"><i class="ri-more-2-fill"></i></h4>
                     <h6></h6>
                 </div>
             </div>
           </div>`;
+  });
+  allreels.innerHTML = sum;
+  // reels.forEach(function(elem,id){
+  //   console.log(id,elem.isFollowed)
+  // })
+}
+addData();
+allreels.addEventListener("click", function (dets) {
+  // if( reels[dets.target.id].isLiked === true)
+  // {
+  //   reels[dets.target.id].isLiked = false;
+  //   reels[dets.target.id].likes--;
+  // }
+  // else{
+  //   reels[dets.target.id].isLiked = true;
+  //   reels[dets.target.id].likes++;
+  // }
+  if (dets.target.closest(".like")) {
+    const id = dets.target.id;
+    if (reels[id].isLiked) {
+      reels[id].likes--;
+      reels[id].isLiked = false;
+    } else {
+      reels[id].likes++;
+      reels[id].isLiked = true;
+    }
+  }
+  
+  if (dets.target.closest(".follow")) {
+    const id = dets.target.id;
+    if(reels[id].isFollowed)
+    {
+      reels[id].isFollowed=false;
+    }
+    else{
+      
+      reels[id].isFollowed=true;
+    }
+  }
+
+  // if (dets.target.closest(".share")) {
+  //   console.log("Share clicked");
+  // }
+  // console.log(reels[dets.target.id].likes)
+  addData();
 });
-let allreels = document.querySelector(".allreels");
-allreels.innerHTML = sum;
